@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5faf9">
+<title>zhantaicigu · 机器人学习与具身智能</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="validation.js"></script>
+<script defer src="experiments.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#home"><img width="34" height="34" src="mark.svg" alt="">zhantaicigu</a>
+ <nav aria-label="主导航"><a href="#home">主页</a><a href="#experiments">实验室</a><a href="#research">科研历程</a><a href="#experience">实习经历</a><a href="#cv">简历</a></nav>
+ <a class="github" href="https://github.com/zhantaicigu" target="_blank" rel="noreferrer">GitHub ↗</a>
+</div></header>
+<main>
+<section id="home">
+ <div class="wrap hero">
+  <div>
+   <div class="kicker">ROBOTICS &nbsp; / &nbsp; RESEARCH PORTFOLIO</div>
+   <h1>机器人学习<br>与<span>具身智能</span></h1>
+   <p>我研究机器人如何从视觉和语言中学习动作。用 <span style="white-space:nowrap">SO-101</span> 机械臂验证抓取策略，也在仿真中探索人形机器人的操作与控制。</p>
+   <div class="actions"><a class="primary" href="#experiments">查看实验 <span>↓</span></a><a class="secondary" href="#cv">在线简历 <span>↘</span></a></div>
+  </div>
+  <img class="arm" src="arm.svg" width="610" height="466" alt="机械臂夹取绿色方块的示意图">
+ </div>
+</section>
+<section id="experiments" class="wrap block">
+ <div class="kicker">01 &nbsp; / &nbsp; EXPERIMENTS</div>
+ <div class="heading"><h2>实验室</h2><a href="#archive">全部实验 ↓</a></div>
+ <article class="feature">
+  <div class="intro">
+   <div class="label">精选实验 &nbsp; / &nbsp; SO-101 实机</div>
+   <h3>π0.5 4 号模型<span>按颜色抓取</span></h3>
+   <p>指令是把绿色方块放进粉色杯子。蓝绿两块紧挨时，夹爪会选中哪一块？对照同一轮运行中的两次抓取，再看训练中期的表现。</p>
+   <div class="choices" id="picks"></div>
+   <button class="link" data-open="model4">查看训练曲线与实验记录 ↗</button>
+  </div>
+  <div id="featured"></div>
+ </article>
+ <div class="heading" id="archive"><h3>实验记录</h3>
+  <div class="filters" aria-label="按实验环境筛选"><button aria-pressed="true">全部</button><button aria-pressed="false">实机</button><button aria-pressed="false">仿真</button></div>
+ </div>
+ <div id="cards"></div>
+ <p class="note">短片按原速连续截取，点击播放后加载。选段只说明本次观察，无法据此推算任务成功率。</p>
+</section>
+<section id="research" class="band"><div class="wrap block split">
+ <div><div class="kicker">02 &nbsp; / &nbsp; RESEARCH</div><h2>科研历程</h2><p>从仿真控制到真实机械臂</p></div>
+ <div class="timeline">
+  <article><time>2026.12.23</time><h3>简化任务，观察颜色选择</h3><p>把数据限制在颜色与目标杯指令，分别部署 1 万和 2 万步的 4 号模型，追踪夹爪对相邻方块的选择。</p><button data-open="model4" class="link">4 号模型 ↗</button></article>
+  <article><time>2026.12</time><h3>从示范采集到闭环执行</h3><p>整理 SO-101 双视角数据，用两版示范对 π0.5 做全参数后训练。将动作分段发送给机械臂，记录夹爪反馈和实际控制频率。</p><button data-open="model1" class="link">1 号模型 ↗</button>　<button data-open="model2" class="link">2 号模型 ↗</button></article>
+  <article><time>2026.11 — 12</time><h3>仿真迁移与控制诊断</h3><p>在宇树 G1 上检查分阶段控制与接触限制。在 SO-101 上，分别用 LingBot 和强化学习研究视觉输入变化与多阶段堆叠。</p><button data-open="g1" class="link">宇树 G1 ↗</button></article>
+  <article><time>PUBLICATIONS</time><h3>论文与发表</h3><p>论文清单待补充。</p></article>
+ </div>
+</div></section>
+<section id="experience" class="wrap block split">
+ <div><div class="kicker">03 &nbsp; / &nbsp; EXPERIENCE</div><h2>实习经历</h2></div>
+ <div class="jobs">
+  <div><b>01</b> 实习经历一 <span>待补充</span></div>
+  <div><b>02</b> 实习经历二 <span>待补充</span></div>
+  <div><b>03</b> 实习经历三 <span>待补充</span></div>
+ </div>
+</section>
+<section id="cv" class="band"><div class="wrap block split">
+ <div><div class="kicker">04 &nbsp; / &nbsp; CURRICULUM VITAE</div><h2>在线简历</h2>
+ <button id="print" class="primary">打印 / 保存 PDF ↗</button></div>
+ <div class="cvtext">
+  <h3>zhantaicigu</h3>
+  <p>机器人学习 · 视觉语言动作模型（VLA） · 机械臂操作</p>
+  <dl>
+  <dt>教育背景</dt><dd>待补充</dd>
+  <dt>项目经历</dt><dd>SO-101 实机数据采集与 π0.5 后训练，宇树 G1 WLA 仿真适配，LingBot 迁移诊断及三方块堆叠。</dd>
+  <dt>技术实践</dt><dd>Python、JAX、OpenPI、MuJoCo、ManiSkill、SAC</dd>
+  <dt>开源项目</dt><dd><a href="https://github.com/zhantaicigu/so101-pi05-posttraining">SO-101 π0.5 后训练 ↗</a></dd>
+  <dt>个人主页</dt><dd><a href="https://github.com/zhantaicigu">github.com/zhantaicigu ↗</a></dd>
+  </dl>
+ </div>
+</div></section>
+</main>
+<footer class="wrap"><small>© 2026 zhantaicigu</small><a href="#home">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="title"><div class="modalbar"><b id="title"></b><button id="close" aria-label="关闭详情">×</button></div><div id="body"></div></dialog>
+<noscript>请开启 JavaScript 查看实验视频和训练曲线。</noscript>
+</body></html>
