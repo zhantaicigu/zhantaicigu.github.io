@@ -1,23 +1,11 @@
 const films={"green": {"label": "M04 · 20k", "title": "正确选绿", "description": "M04 训练至 20,000 步。夹爪将绿块放入粉杯。", "cut": [0, 0, 1.5], "files": ["green-top", "green"], "instruction": "选择绿色方块，放入粉杯", "project": "pi", "sourceDuration": 15.0, "previewDuration": 10.0, "size": [768, 288], "fps": 30.0}, "blue": {"label": "M04 · 20k", "title": "误选蓝块", "description": "同轮指令指定绿色，蓝块落入目标杯。", "cut": [0, 0, 1.5], "files": ["blue-top", "blue"], "instruction": "选择绿色方块，放入粉杯", "project": "pi", "sourceDuration": 16.0, "previewDuration": 10.67, "size": [768, 288], "fps": 30.0}, "retry": {"label": "M04 · 10k", "title": "反复对齐", "description": "M04 的 10,000 步检查点未夹起方块，场景布局与 20,000 步运行不同。", "cut": [0, 0, 1.25], "files": ["retry-top", "retry"], "instruction": "尝试夹起目标方块", "project": "pi", "sourceDuration": 14.0, "previewDuration": 11.2, "size": [768, 288], "fps": 30.0}, "square": {"label": "M01 · 20k", "title": "蓝块入方杯", "description": "公开模型 1，蓝块放入白色方杯。", "cut": [0, 0, 3], "files": ["square-top", "square"], "instruction": "将蓝块放入白色方杯", "project": "pi", "sourceDuration": 30.5, "previewDuration": 10.17, "size": [768, 288], "fps": 30.0}, "pink": {"label": "M03 · 20k", "title": "干扰下选绿", "description": "公开模型 2，在多个干扰色块间选中绿块。", "cut": [0, 19, 1.75], "files": ["pink-top", "pink"], "instruction": "从干扰色块中选出绿块", "project": "pi", "sourceDuration": 19.0, "previewDuration": 10.87, "size": [768, 288], "fps": 30.0}, "lift": {"label": "领域基线", "title": "夹笔与抬升", "description": "基线模型完成抬笔，停机前未完成入盒。", "cut": [0, 0, 1.25], "files": ["lift-top", "lift"], "instruction": "抬笔并放入盒中", "project": "pen", "sourceDuration": 10.9, "previewDuration": 8.73, "size": [768, 288], "fps": 30.0}, "deploy": {"label": "派生 23 轴", "title": "学习策略堆叠", "description": "固定基座派生模型，仿真时钟 115.8 秒。回放不含推理等待。", "cut": [0, 0, 6], "files": ["deploy"], "instruction": "", "project": "g1", "sourceDuration": 115.8, "previewDuration": 19.3, "size": [800, 450], "fps": 15.0}, "geometry_stack": {"label": "混合 · 29 轴", "title": "29 轴堆叠", "description": "WLA 提供动作建议，几何规划和接触控制辅助执行。", "cut": [0, 0, 6], "files": ["geometry_stack"], "instruction": "", "project": "g1", "sourceDuration": 136.8, "previewDuration": 22.8, "size": [800, 450], "fps": 30.0}, "geometry_hangcup": {"label": "混合 · 29 轴", "title": "挂杯", "description": "29 自由度混合控制，观察杯把相对挂钩的高度。", "cut": [0, 0, 6], "files": ["geometry_hangcup"], "instruction": "", "project": "g1", "sourceDuration": 116.8, "previewDuration": 19.47, "size": [800, 450], "fps": 30.0}, "teacher": {"label": "几何教师", "title": "离线教师", "description": "原生 23 轴几何教师轨迹，不计入学习策略成绩。", "cut": [0, 0, 6], "files": ["teacher"], "instruction": "", "project": "g1", "sourceDuration": 124.73, "previewDuration": 20.8, "size": [800, 450], "fps": 15.0}, "native": {"label": "原生 23 轴", "title": "接触保护", "description": "更换末端后，原生 23 轴策略闭环被保护机制中止。", "cut": [0, 0, 2], "files": ["native"], "instruction": "", "project": "g1", "sourceDuration": 32.13, "previewDuration": 16.07, "size": [800, 450], "fps": 15.0}, "unitree": {"label": "分段控制", "title": "分段控制", "description": "原生适配试次，WLA 控制 15 个通道中的 4 个。", "cut": [0, 0, 2], "files": ["unitree"], "instruction": "", "project": "g1", "sourceDuration": 29.13, "previewDuration": 14.57, "size": [800, 450], "fps": 15.0}, "round6": {"label": "第六轮", "title": "固定顺序堆叠", "description": "固定颜色顺序的成功样例。", "cut": [0, 8, 1], "files": ["round6"], "instruction": "", "project": "sac", "sourceDuration": 15.1, "previewDuration": 8.0, "size": [640, 512], "fps": 10.0}, "stack": {"label": "堆叠示例", "title": "堆叠过程", "description": "黄、蓝、绿三个 30 mm 方块依次堆叠。", "cut": [0, 0, 1], "files": ["stack"], "instruction": "", "project": "sac", "sourceDuration": 7.5, "previewDuration": 7.5, "size": [640, 512], "fps": 10.0}, "bin": {"label": "种子 777002", "title": "方块入盒", "description": "种子 777002，最高抬升 7.22 cm。", "cut": [0, 0, 0.75], "files": ["bin"], "instruction": "", "project": "ling", "sourceDuration": 5.5, "previewDuration": 7.33, "size": [512, 256], "fps": 30.0}, "drift": {"label": "种子 777000", "title": "未能夹起", "description": "种子 777000，最高抬升 0.41 cm。", "cut": [0, 0, 0.75], "files": ["drift"], "instruction": "", "project": "ling", "sourceDuration": 6.5, "previewDuration": 8.67, "size": [512, 256], "fps": 30.0}};
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const archive=window.archive,blobs=new Map()
-function asset(path){
- if(!archive)return path
- if(!blobs.has(path)){
-  const [mime,b64]=archive[path].split(',')
-  blobs.set(path,URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:mime.slice(5,-7)})))
- }
- return blobs.get(path)
-}
+const archive=null,asset=path=>path
 const hero=$('#demo'),dlg=$('#viewer'),stage=$('.payload'),notes=$('.notes')
-const playlist=['pink','green','blue']
+const playlist=['pink','green','square']
 let pos=0, auto=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData,
 visible=false,kind='selected',pf='selected'
 const titleHome=document.title
-for(const a of all('.download,.longcv')){
- if(archive) a.href=asset(a.getAttribute('href'))
- else if(location.protocol==='file:'){a.removeAttribute('download');a.target='_blank';a.rel='noopener'}
-}
 function pauseState(){
  const playing=!hero.paused
  $('#pause').classList.toggle('playing',playing)
@@ -29,7 +17,7 @@ function resume(){
 }
 function setDemo(i,force=false){
  pos=(i+playlist.length)%playlist.length
- const id=playlist[pos],m=films[id];all('[data-pick]').forEach((a,i)=>a.setAttribute('aria-pressed',String(i===pos)))
+ const id=playlist[pos],m=films[id]
  hero.poster=$('#clip-'+id+' img').src
  $('#caption').textContent=m.label.split(' · ')[0]+' · '+m.title
  $('#speed').textContent=m.cut[2]+'×'
@@ -66,84 +54,115 @@ function menu(state){
 $('.menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-function filterClips(type){
- const valid=all('[data-clips]').some(b=>b.dataset.clips===type)?type:'best'
- all('[data-clips]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clips===valid)))
- all('.screens article').forEach((a,i)=>a.hidden=valid==='best'?i>3:valid!=='all'&&valid!==a.dataset.group)
-}
-all('[data-clips]').forEach(b=>b.onclick=()=>{
- const t=b.dataset.clips
- if(location.hash==='#experiments/'+t)route()
- else location.hash='experiments/'+t
-})
-all('[data-pick]').forEach(b=>b.onclick=()=>{auto=true;setDemo(+b.dataset.pick,true)})
-let dismiss
-all('button.bib').forEach(b=>b.onclick=async()=>{
- try{
-   await navigator.clipboard.writeText(b.dataset.bib)
-   const n=$('#notice')
-   n.textContent='已复制 BibTeX 引用'
-   clearTimeout(dismiss);dismiss=setTimeout(()=>n.textContent='',2100)
- }catch{prompt('请复制以下 BibTeX 引用',b.dataset.bib)}
-})
-$('#print').onclick=()=>window.print()
-
+// Inline study navigation and native disclosures for the self-contained master.
+const folds=all('main details.fold'), master=$('#expandAll'), mainTitle=document.title
 function mark(){
- let id=$('#home').hidden?'research':'home'
- if(!$('#home').hidden){
-   for(const a of all('nav a'))if($(a.hash).getBoundingClientRect().top<115)id=a.hash.substring(1)
-   if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)id='industry'
- }
+ let id='home'
+ for(const a of all('nav a'))if($(a.hash).getBoundingClientRect().top<116)id=a.hash.slice(1)
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)id='projects'
  for(const a of all('nav a')){
    a.classList.toggle('on',a.hash==='#'+id)
    if(a.classList.contains('on'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
  }
 }
+function refresh(){
+ const open=folds.every(el=>el.open)&&kind==='all'&&pf==='all'
+ master.setAttribute('aria-expanded',String(open))
+ master.querySelector('span').textContent=open?'收起全部':'展开全部'
+ master.title=open?'收起所有详细内容':'展开全部研究、论文、实习和技能，便于通读或查找'
+}
+function fillAll(on){
+ projects('all')
+ papers(on?'all':'selected')
+ for(const fold of folds)fold.open=on
+ refresh()
+}
+function reveal(el){
+ if(!el)return
+ const next=el.closest('.card')
+ if(next?.hidden)projects('all')
+ if(el.closest('.pub')?.hidden)papers('all')
+ for(let t=el;t&&t!==document.body;t=t.parentElement)if(t.matches('details'))t.open=true
+}
+function position(el){
+ const jump=()=>{if(el&&el!==$('#home'))el.scrollIntoView({block:'start'});else scrollTo(0,0);mark()}
+ jump();requestAnimationFrame(jump)
+}
+master.onclick=()=>{
+ // Keep the section being read in view when preceding material changes height.
+ const marker=all('#about,#research,.card,#papers,.pub:not([hidden]),#education,#industry,.job,#projects,.eng,#skills').filter(el=>el.getClientRects().length&&el.getBoundingClientRect().top<120).at(-1)
+ const on=master.getAttribute('aria-expanded')!=='true'
+ fillAll(on)
+ document.title=mainTitle
+ history.replaceState(null,'',on?'#complete':'#home')
+ if(scrollY>160&&marker&&marker!==$('#about')){
+   const target=marker.matches('.pub')&&marker.hidden?$('#papers'):marker
+   position(target)
+ }else position($('#home'))
+}
+for(const fold of folds)fold.addEventListener('toggle',()=>{
+ refresh()
+ if(!fold.open){
+   const target=fold.querySelector('.studyPage')
+   if(target&&location.hash.startsWith('#study/'+target.dataset.study)){
+     history.replaceState(null,'','#'+fold.closest('.card').id)
+     document.title=mainTitle
+   }
+ }
+})
 function route(){
  if(dlg.open)dlg.close()
  let hash=location.hash.slice(1)
  try{hash=decodeURI(hash)}catch{hash='home'}
- const [h,k,section]=hash.split('/'); const alias={archive:'experiments/all',experience:'industry',cv:'education'}[h];if(typeof alias==='string'){location.replace('#'+alias);return}
- const sub=h==='study'&&all('[data-study]').find(x=>x.dataset.study===k)
- $('#home').hidden=!!sub;all('[data-study]').forEach(x=>x.hidden=x!==sub)
- document.title=sub?sub.querySelector('h1').textContent+' · 王重阳':titleHome
+ let [h,k,section]=hash.split('/')
+ if(h==='experiments'||h==='archive')h='film-index'
+ if(h==='experience')h='industry'
+ if(h==='cv')h='education'
  let dest=document.getElementById(h)
- if(sub){
-   if(section==='data'){dest=$('#evidence-'+k);dest.open=true}else if(k==='pi'&&section==='mae')dest=$('#mae')
+ const study=h==='study'&&all('[data-study]').find(el=>el.dataset.study===k)
+ document.title=mainTitle
+ if(study){
+   dest=study.closest('details')
+   if(section==='data')dest=document.getElementById('evidence-'+k)
+   else if(section==='mae'&&k==='pi')dest=$('#mae')
    else if(k==='g1'&&section==='progress')dest=$('#family')
-   else dest=section==='results'?document.getElementById('results-'+k):null
- }else{
-   if(h==='family'){location.replace('#study/g1/progress');return}
-   if(h==='experiments')filterClips(k);if(h==='areas')dest=$('#research')
-   if(h==='research')projects(['selected','all','实机','仿真'].includes(k)?k:'selected')
-   if(h==='papers')papers(['selected','journal','review','ccc','all'].includes(k)?k:'selected')
-   if(dest?.matches('.card')&&dest.hidden)projects('all')
-   if(['projects','car','face'].includes(h))$('#projects').open=true
-   if(dest?.matches('.job article,.early article')&&dest.querySelector('details'))dest.querySelector('details').open=true
+   else if(section==='results')dest=study.querySelector('.methods')
+   document.title=study.querySelector('h3').textContent+' · 王重阳'
+ }else if(h==='complete'){
+   fillAll(true);dest=$('#home')
+ }else if(h==='research'&&['selected','all','实机','仿真'].includes(k)){
+   projects(k)
+ }else if(h==='papers'&&['selected','journal','review','ccc','all'].includes(k)){
+   papers(k)
+ }else if(h==='research'&&master.getAttribute('aria-expanded')!=='true'){
+   projects('all')
+ }else if(h==='papers'&&master.getAttribute('aria-expanded')!=='true'){
+   papers('selected')
+ }else if(dest?.matches('.job article,.eng')){
+   const dt=dest.querySelector('details');if(dt)dt.open=true
  }
- const jump=()=>{if(dest&&h!=='home')dest.scrollIntoView({block:'start'});else scrollTo(0,0);mark()}
- jump();requestAnimationFrame(jump)
+ if(dest?.matches('.pub')&&dest.hidden)papers('all')
+ reveal(dest);refresh();position(dest)
 }
-projects('selected')
-papers('selected')
 history.scrollRestoration='manual'
 addEventListener('scroll',mark,{passive:true})
 addEventListener('hashchange',route)
-all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route()}))
-all('.filters button[data-filter]').forEach(b=>b.onclick=()=>{
+document.addEventListener('click',evt=>{
+ const link=evt.target.closest('a[href^="#"]')
+ if(!link||evt.ctrlKey||evt.metaKey||evt.shiftKey||evt.altKey)return
+ if(link.dataset.close)link.closest('details').open=false
+ if(link.hash===location.hash){evt.preventDefault();route()}
+})
+all('.filters button').forEach(b=>b.onclick=()=>{
  const group=b.parentNode.id==='types'?'research':'papers'
  const target='#'+group+'/'+b.dataset.filter
- if(location.hash===encodeURI(target))route()
- else location.hash=target
+ if(location.hash===encodeURI(target))route();else location.hash=target
 })
-$('#expandProjects').onclick=()=>{projects('all');history.pushState(null,'','#research/all');$('#ppo').scrollIntoView();mark()}
-$('#allPapers').onclick=()=>{papers('all');history.pushState(null,'','#papers/all');all('.pub')[3].scrollIntoView();mark()}
-all('.copy').forEach(b=>{
- if(location.protocol==='file:'){b.textContent='复制本机链接'}
- b.onclick=async()=>{const origin=b.textContent;try{await navigator.clipboard.writeText(location.href);b.textContent='已复制';setTimeout(()=>b.textContent=origin,1800)}catch{prompt('复制链接',location.href)}}
-})
-addEventListener('beforeprint',()=>{if(dlg.open)dlg.close();hero.pause()})
-addEventListener('afterprint',resume)
+$('#expandProjects').onclick=()=>{projects('all');history.pushState(null,'','#research/all');refresh();position($('#ppo'))}
+$('#allPapers').onclick=()=>{papers('all');history.pushState(null,'','#papers/all');refresh();position(all('.pub')[3])}
+projects('all')
+papers('selected')
+refresh()
 
 
 function clear(){stage.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});stage.replaceChildren();notes.replaceChildren()}
@@ -193,3 +212,13 @@ all('.science img').forEach(img=>{
  img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
 })
 route()
+
+let dismiss
+all('button.bib').forEach(b=>b.onclick=async()=>{
+ try{
+   await navigator.clipboard.writeText(b.dataset.bib)
+   const n=$('#notice')
+   n.textContent='已复制 BibTeX 引用'
+   clearTimeout(dismiss);dismiss=setTimeout(()=>n.textContent='',2100)
+ }catch{prompt('请复制以下 BibTeX 引用',b.dataset.bib)}
+})
