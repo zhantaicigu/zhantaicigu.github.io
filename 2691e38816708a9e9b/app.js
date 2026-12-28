@@ -1,172 +1,195 @@
-const $ = s => document.querySelector(s);
-const dialog = $('dialog');
-const mode = p => p.real ? '实机' : '仿真';
-const code = ['后训练项目代码','https://github.com/zhantaicigu/so101-pi05-posttraining'];
-function choices(root,project,select,initial=0){
- root.replaceChildren();
- project.clips.forEach(([,name,tag],i)=>{
-  const button=document.createElement('button');
-  button.innerHTML='<span>'+tag+'</span>'+name+'<i>▶</i>';
-  button.onclick=event=>{
-   for (const b of root.children) b.setAttribute('aria-pressed',String(b===button));
-   select(i);
-   if(event.isTrusted){
-    const area=root.id==='samples'? $('#demo'):$('#featured');
-    area.querySelector('.start').click();
-   }
-  };
-  root.append(button);
- });
- root.children[initial].click();
-}
-// Load only the chosen angle. Both cameras share the same recording timeline.
-function player(container,p,index){
- const [key,name,,text]=p.clips[index];
- container.querySelector('video')?.pause();
- container.innerHTML=`
-  <div class="screen"><video preload="none" muted playsinline aria-label="${name}"></video>
-  <button class="start" aria-label="播放${name}"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M7 3v22l18-11z"/></svg></button></div>
-  <div class="playbar">${p.real ? '<div class="angles"><button aria-pressed="true">腕视</button><button aria-pressed="false">顶视</button></div>':'<b>仿真回放</b>'}
-   <span class="status">原速 · 静音</span></div><p class="caption">${text}</p>`;
- const video=container.querySelector('video'), start=container.querySelector('.start');
- const status=container.querySelector('.status');
- let selected=key,loaded=false,seek=0,play=false;
- video.poster='media/'+key+'.jpg';
- function load(){
-  loaded=true;
-  video.controls=true;
-  start.hidden=true;
-  video.src='media/'+selected+'.mp4';
-  video.load();
-  if(play)video.play().catch(()=>{});
+const films={"green": {"label": "M04 · 20k", "title": "正确选绿", "description": "M04 训练至 20,000 步。夹爪将绿块放入粉杯。", "cut": [0, 0, 1.5], "files": ["green-top", "green"], "instruction": "选择绿色方块，放入粉杯", "project": "pi", "sourceDuration": 15.0, "previewDuration": 10.0, "size": [768, 288], "fps": 30.0}, "blue": {"label": "M04 · 20k", "title": "误选蓝块", "description": "同轮指令指定绿色，蓝块落入目标杯。", "cut": [0, 0, 1.5], "files": ["blue-top", "blue"], "instruction": "选择绿色方块，放入粉杯", "project": "pi", "sourceDuration": 16.0, "previewDuration": 10.67, "size": [768, 288], "fps": 30.0}, "retry": {"label": "M04 · 10k", "title": "反复对齐", "description": "M04 的 10,000 步检查点未夹起方块，场景布局与 20,000 步运行不同。", "cut": [0, 0, 1.25], "files": ["retry-top", "retry"], "instruction": "尝试夹起目标方块", "project": "pi", "sourceDuration": 14.0, "previewDuration": 11.2, "size": [768, 288], "fps": 30.0}, "square": {"label": "M01 · 20k", "title": "蓝块入方杯", "description": "公开模型 1，蓝块放入白色方杯。", "cut": [0, 0, 3], "files": ["square-top", "square"], "instruction": "将蓝块放入白色方杯", "project": "pi", "sourceDuration": 30.5, "previewDuration": 10.17, "size": [768, 288], "fps": 30.0}, "pink": {"label": "M03 · 20k", "title": "干扰下选绿", "description": "公开模型 2，在多个干扰色块间选中绿块。", "cut": [0, 19, 1.75], "files": ["pink-top", "pink"], "instruction": "从干扰色块中选出绿块", "project": "pi", "sourceDuration": 19.0, "previewDuration": 10.87, "size": [768, 288], "fps": 30.0}, "lift": {"label": "领域基线", "title": "夹笔与抬升", "description": "基线模型完成抬笔，停机前未完成入盒。", "cut": [0, 0, 1.25], "files": ["lift-top", "lift"], "instruction": "抬笔并放入盒中", "project": "pen", "sourceDuration": 10.9, "previewDuration": 8.73, "size": [768, 288], "fps": 30.0}, "deploy": {"label": "派生 23 轴", "title": "学习策略堆叠", "description": "固定基座派生模型，仿真时钟 115.8 秒。回放不含推理等待。", "cut": [0, 0, 6], "files": ["deploy"], "instruction": "", "project": "g1", "sourceDuration": 115.8, "previewDuration": 19.3, "size": [800, 450], "fps": 15.0}, "geometry_stack": {"label": "混合 · 29 轴", "title": "29 轴堆叠", "description": "WLA 提供动作建议，几何规划和接触控制辅助执行。", "cut": [0, 0, 6], "files": ["geometry_stack"], "instruction": "", "project": "g1", "sourceDuration": 136.8, "previewDuration": 22.8, "size": [800, 450], "fps": 30.0}, "geometry_hangcup": {"label": "混合 · 29 轴", "title": "挂杯", "description": "29 自由度混合控制，观察杯把相对挂钩的高度。", "cut": [0, 0, 6], "files": ["geometry_hangcup"], "instruction": "", "project": "g1", "sourceDuration": 116.8, "previewDuration": 19.47, "size": [800, 450], "fps": 30.0}, "teacher": {"label": "几何教师", "title": "离线教师", "description": "原生 23 轴几何教师轨迹，不计入学习策略成绩。", "cut": [0, 0, 6], "files": ["teacher"], "instruction": "", "project": "g1", "sourceDuration": 124.73, "previewDuration": 20.8, "size": [800, 450], "fps": 15.0}, "native": {"label": "原生 23 轴", "title": "接触保护", "description": "更换末端后，原生 23 轴策略闭环被保护机制中止。", "cut": [0, 0, 2], "files": ["native"], "instruction": "", "project": "g1", "sourceDuration": 32.13, "previewDuration": 16.07, "size": [800, 450], "fps": 15.0}, "unitree": {"label": "分段控制", "title": "分段控制", "description": "原生适配试次，WLA 控制 15 个通道中的 4 个。", "cut": [0, 0, 2], "files": ["unitree"], "instruction": "", "project": "g1", "sourceDuration": 29.13, "previewDuration": 14.57, "size": [800, 450], "fps": 15.0}, "round6": {"label": "第六轮", "title": "固定顺序堆叠", "description": "固定颜色顺序的成功样例。", "cut": [0, 8, 1], "files": ["round6"], "instruction": "", "project": "sac", "sourceDuration": 15.1, "previewDuration": 8.0, "size": [640, 512], "fps": 10.0}, "stack": {"label": "堆叠示例", "title": "堆叠过程", "description": "黄、蓝、绿三个 30 mm 方块依次堆叠。", "cut": [0, 0, 1], "files": ["stack"], "instruction": "", "project": "sac", "sourceDuration": 7.5, "previewDuration": 7.5, "size": [640, 512], "fps": 10.0}, "bin": {"label": "种子 777002", "title": "方块入盒", "description": "种子 777002，最高抬升 7.22 cm。", "cut": [0, 0, 0.75], "files": ["bin"], "instruction": "", "project": "ling", "sourceDuration": 5.5, "previewDuration": 7.33, "size": [512, 256], "fps": 30.0}, "drift": {"label": "种子 777000", "title": "未能夹起", "description": "种子 777000，最高抬升 0.41 cm。", "cut": [0, 0, 0.75], "files": ["drift"], "instruction": "", "project": "ling", "sourceDuration": 6.5, "previewDuration": 8.67, "size": [512, 256], "fps": 30.0}};
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const archive=window.archive,blobs=new Map()
+function asset(path){
+ if(!archive)return path
+ if(!blobs.has(path)){
+  const [mime,b64]=archive[path].split(',')
+  blobs.set(path,URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:mime.slice(5,-7)})))
  }
- video.onloadedmetadata=()=>{
-  if(seek) video.currentTime=Math.min(seek,video.duration);
-  status.textContent=video.duration.toFixed(1)+' 秒 · 静音';
- };
- video.onerror=()=>{status.textContent='加载失败，请重试';start.hidden=false;video.controls=false};
- start.onclick=()=>{play=true;seek=0;load()};
- container.querySelectorAll('.angles button').forEach((btn,i)=>{
-  btn.onclick=()=>{
-   if(btn.getAttribute('aria-pressed')==='true')return;
-   btn.parentElement.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
-   btn.setAttribute('aria-pressed','true');
-   selected=key+(i?'-top':'');
-   video.poster='media/'+selected+'.jpg';
-   if(loaded){
-    play=!video.paused;
-    seek=video.ended?0:video.currentTime;
-    load();
-   }
-  };
- });
+ return blobs.get(path)
 }
-let featuredIndex=0;
-choices($('#picks'),projects.model4,i=>{
- featuredIndex=i;player($('#featured'),projects.model4,i);
-});
-function renderCards(filter){
- $('#cards').replaceChildren();
- for (const [id,p] of Object.entries(projects)){
-  if (filter!=='全部' && mode(p)!==filter)continue;
-  const b=document.createElement('button');
-  b.className='card';
-  b.dataset.open=id;
-  b.innerHTML=`<div class="thumb"><img loading="lazy" alt="" src="media/${p.cover||p.clips[0][0]}.jpg"><span>${mode(p)}</span><i>▶</i></div>
-  <div class="copy"><small>${p.label}</small><h4>${p.title}</h4><p>${p.summary}</p></div>`;
-  $('#cards').append(b);
+const hero=$('#demo'),dlg=$('#viewer'),stage=$('.payload'),notes=$('.notes')
+const playlist=['pink','green','blue']
+let pos=0, auto=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData,
+visible=false,kind='selected',pf='selected'
+const titleHome=document.title
+for(const a of all('.download,.longcv')){
+ if(archive) a.href=asset(a.getAttribute('href'))
+ else if(location.protocol==='file:'){a.removeAttribute('download');a.target='_blank';a.rel='noopener'}
+}
+function pauseState(){
+ const playing=!hero.paused
+ $('#pause').classList.toggle('playing',playing)
+ $('#pause').setAttribute('aria-label',playing?'暂停预览':'播放预览')
+}
+function resume(){
+ if(visible&&!document.hidden&&auto&&!dlg.open&&hero.hasAttribute('src'))hero.play().catch(pauseState)
+ else hero.pause()
+}
+function setDemo(i,force=false){
+ pos=(i+playlist.length)%playlist.length
+ const id=playlist[pos],m=films[id];all('[data-pick]').forEach((a,i)=>a.setAttribute('aria-pressed',String(i===pos)))
+ hero.poster=$('#clip-'+id+' img').src
+ $('#caption').textContent=m.label.split(' · ')[0]+' · '+m.title
+ $('#speed').textContent=m.cut[2]+'×'
+ $('#heroOpen').setAttribute('aria-label','查看'+m.title+'双视角预览，左侧顶视右侧腕视')
+ $('.progress').style.transform='scaleX(0)'
+ if(force||auto){hero.muted=true;hero.src=asset('preview/'+id+'.mp4');resume()}
+}
+hero.onended=()=>setDemo(pos+1,true)
+hero.onpause=hero.onplaying=pauseState
+hero.ontimeupdate=()=>$('.progress').style.transform='scaleX('+(hero.currentTime/hero.duration||0)+')'
+$('#pause').onclick=()=>{auto=hero.paused;if(!hero.hasAttribute('src'))setDemo(pos,true);resume()}
+$('#prev').onclick=()=>{auto=true;setDemo(pos-1,true)}
+$('#next').onclick=()=>{auto=true;setDemo(pos+1,true)}
+$('#heroOpen').onclick=()=>watch(playlist[pos])
+$('#full').onclick=()=>watch(playlist[pos],films[playlist[pos]].files[0])
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!hero.hasAttribute('src'))setDemo(pos);else resume()}).observe(hero)
+document.addEventListener('visibilitychange',resume)
+function pick(group,val){all('#'+group+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===val)))}
+function projects(mode){
+ kind=mode;pick('types',kind)
+ all('.card').forEach((a,i)=>a.hidden=kind==='selected'?i>=3:kind!=='all'&&a.dataset.kind!==kind)
+ $('#expandProjects').hidden=kind!=='selected'
+}
+function papers(mode){
+ pf=mode;pick('paperTypes',pf)
+ all('.pub').forEach((p,i)=>p.hidden=pf==='selected'?i>=3:pf!=='all'&&p.dataset.type!==pf)
+ $('#allPapers').hidden=pf!=='selected'
+}
+function menu(state){
+ $('nav').classList.toggle('open',state)
+ $('.menu').setAttribute('aria-expanded',String(state))
+ $('.menu').setAttribute('aria-label',state?'关闭导航':'展开导航')
+}
+$('.menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+function filterClips(type){
+ const valid=all('[data-clips]').some(b=>b.dataset.clips===type)?type:'best'
+ all('[data-clips]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clips===valid)))
+ all('.screens article').forEach((a,i)=>a.hidden=valid==='best'?i>3:valid!=='all'&&valid!==a.dataset.group)
+}
+all('[data-clips]').forEach(b=>b.onclick=()=>{
+ const t=b.dataset.clips
+ if(location.hash==='#experiments/'+t)route()
+ else location.hash='experiments/'+t
+})
+all('[data-pick]').forEach(b=>b.onclick=()=>{auto=true;setDemo(+b.dataset.pick,true)})
+let dismiss
+all('button.bib').forEach(b=>b.onclick=async()=>{
+ try{
+   await navigator.clipboard.writeText(b.dataset.bib)
+   const n=$('#notice')
+   n.textContent='已复制 BibTeX 引用'
+   clearTimeout(dismiss);dismiss=setTimeout(()=>n.textContent='',2100)
+ }catch{prompt('请复制以下 BibTeX 引用',b.dataset.bib)}
+})
+$('#print').onclick=()=>window.print()
+
+function mark(){
+ let id=$('#home').hidden?'research':'home'
+ if(!$('#home').hidden){
+   for(const a of all('nav a'))if($(a.hash).getBoundingClientRect().top<115)id=a.hash.substring(1)
+   if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)id='industry'
  }
- if(filter!=='仿真'){
-  const compare=document.createElement('article');
-  compare.className='compare';
-  compare.innerHTML=`
-   <div class="label">π0.5　/　20,000 步</div>
-   <h4>实机设置对照</h4>
-   <table>
-    <thead><tr><th>模型</th><th>训练 / 验证 / 测试</th><th>执行 / 重叠</th><th>控制频率</th></tr></thead>
-    <tbody>
-     <tr><th>1 号</th><td>80 / 10 / 10</td><td>20 / 8</td><td>17.91 Hz</td></tr>
-     <tr><th>2 号</th><td>79 / 5 / 5</td><td>10 / 5</td><td>13.77 Hz</td></tr>
-     <tr><th>4 号</th><td>40 / 5 / 5</td><td>20 / 5</td><td>16.11 Hz</td></tr>
-    </tbody>
-   </table>
-   <p>数据以示范条数计，动作以步计。频率取自各自整轮实机运行。场景和控制参数有差异，无法据此比较模型优劣。</p>`;
-  $('#cards').append(compare);
+ for(const a of all('nav a')){
+   a.classList.toggle('on',a.hash==='#'+id)
+   if(a.classList.contains('on'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
  }
 }
-renderCards('全部');
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
- $('.filters [aria-pressed=true]').setAttribute('aria-pressed','false');
- b.setAttribute('aria-pressed','true'); renderCards(b.textContent);
-});
-function plot(){
- const x=i=>46+i*560/79, y=v=>16+(.08-v)*3600;
- const path=validation.map((v,i)=>x(i)+','+y(v)).join(' ');
- const labels=[.04,.05,.06,.07,.08].map(v=>
-  `<path stroke="#d8e5e5" d="M46 ${y(v)}h560"/><text x="2" y="${y(v)+4}">${v.toFixed(2)}</text>`).join('');
- const ticks=[0,19,39,59,79].map(i=>`<text x="${x(i)}" y="192" text-anchor="middle">${(i+1)*250}</text>`).join('');
- $('#chart').innerHTML=`
-  <h4>4 号模型 · 验证损失</h4>
-  <svg viewBox="0 0 640 206" role="img" aria-label="验证损失曲线，横轴为训练步数，最低点在 8500 步">
-  <g fill="#516870" font-size="14">${labels}${ticks}</g>
-  <polyline points="${path}" stroke="#008774" stroke-width="2.5" fill="none"/>
-  <circle id="point" r="6" fill="#0b2939" stroke="white" stroke-width="2"/></svg>
-  <output></output><input aria-label="选取训练步数" type="range" min="0" max="79" value="39">
-  <p>每 250 步验证一次，共 80 次。最低值出现在 8,500 步（0.04004）。仅保存了 10,000 和 20,000 步两个检查点。验证损失衡量离线动作预测误差，实机表现需另行测试。</p>`;
- const slider=$('#chart input');
- slider.oninput=()=>{
-  const i=+slider.value;
-  $('#point').setAttribute('cx',x(i));$('#point').setAttribute('cy',y(validation[i]));
-  $('#chart output').textContent=((i+1)*250).toLocaleString('en-US')+' 步　损失 '+validation[i].toFixed(5);
-  slider.setAttribute('aria-valuetext',$('#chart output').textContent);
- };
- slider.oninput();
-}
-function details(id){
- const p=projects[id]; if(!p)return;
- $('#featured video').pause();
- const link=p.link||(id.startsWith('model')?code:null);
- $('#title').textContent=p.title;
- $('#body').innerHTML=`
-  <div class="label">${mode(p)}　/　${p.label}</div>
-  <p>${p.summary}</p>
-  <div class="choices" id="samples"></div><div id="demo"></div>
-  <dl>${p.facts.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')}</dl>
-  ${id==='model4'?'<div id="chart"></div>':''}
-  ${link?'<a href="'+link[1]+'" target="_blank" rel="noreferrer">'+link[0]+' ↗</a>':''}`;
- if (p.clips.length>1)choices($('#samples'),p,i=>player($('#demo'),p,i),id==='model4'?featuredIndex:0);
- else player($('#demo'),p,0);
- if(id==='model4')plot();
- dialog.showModal();
- dialog.scrollTop=0;
-}
-let internal=false;
-document.addEventListener('click',e=>{
- const open=e.target.closest('[data-open]');
- if(open){internal=true;location.hash='experiment/'+open.dataset.open;}
-});
 function route(){
- const id=location.hash.split('/')[1];
- if(location.hash.startsWith('#experiment/')&&Object.hasOwn(projects,id)){
-  details(id);
- }else if(dialog.open) dialog.close();
+ if(dlg.open)dlg.close()
+ let hash=location.hash.slice(1)
+ try{hash=decodeURI(hash)}catch{hash='home'}
+ const [h,k,section]=hash.split('/'); const alias={archive:'experiments/all',experience:'industry',cv:'education'}[h];if(typeof alias==='string'){location.replace('#'+alias);return}
+ const sub=h==='study'&&all('[data-study]').find(x=>x.dataset.study===k)
+ $('#home').hidden=!!sub;all('[data-study]').forEach(x=>x.hidden=x!==sub)
+ document.title=sub?sub.querySelector('h1').textContent+' · 王重阳':titleHome
+ let dest=document.getElementById(h)
+ if(sub){
+   if(section==='data'){dest=$('#evidence-'+k);dest.open=true}else if(k==='pi'&&section==='mae')dest=$('#mae')
+   else if(k==='g1'&&section==='progress')dest=$('#family')
+   else dest=section==='results'?document.getElementById('results-'+k):null
+ }else{
+   if(h==='family'){location.replace('#study/g1/progress');return}
+   if(h==='experiments')filterClips(k);if(h==='areas')dest=$('#research')
+   if(h==='research')projects(['selected','all','实机','仿真'].includes(k)?k:'selected')
+   if(h==='papers')papers(['selected','journal','review','ccc','all'].includes(k)?k:'selected')
+   if(dest?.matches('.card')&&dest.hidden)projects('all')
+   if(['projects','car','face'].includes(h))$('#projects').open=true
+   if(dest?.matches('.job article,.early article')&&dest.querySelector('details'))dest.querySelector('details').open=true
+ }
+ const jump=()=>{if(dest&&h!=='home')dest.scrollIntoView({block:'start'});else scrollTo(0,0);mark()}
+ jump();requestAnimationFrame(jump)
 }
-function dismiss(){
- if(internal)history.back();
- else {history.replaceState(null,'','#experiments');dialog.close();$('#experiments').scrollIntoView()}
+projects('selected')
+papers('selected')
+history.scrollRestoration='manual'
+addEventListener('scroll',mark,{passive:true})
+addEventListener('hashchange',route)
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route()}))
+all('.filters button[data-filter]').forEach(b=>b.onclick=()=>{
+ const group=b.parentNode.id==='types'?'research':'papers'
+ const target='#'+group+'/'+b.dataset.filter
+ if(location.hash===encodeURI(target))route()
+ else location.hash=target
+})
+$('#expandProjects').onclick=()=>{projects('all');history.pushState(null,'','#research/all');$('#ppo').scrollIntoView();mark()}
+$('#allPapers').onclick=()=>{papers('all');history.pushState(null,'','#papers/all');all('.pub')[3].scrollIntoView();mark()}
+all('.copy').forEach(b=>{
+ if(location.protocol==='file:'){b.textContent='复制本机链接'}
+ b.onclick=async()=>{const origin=b.textContent;try{await navigator.clipboard.writeText(location.href);b.textContent='已复制';setTimeout(()=>b.textContent=origin,1800)}catch{prompt('复制链接',location.href)}}
+})
+addEventListener('beforeprint',()=>{if(dlg.open)dlg.close();hero.pause()})
+addEventListener('afterprint',resume)
+
+
+function clear(){stage.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});stage.replaceChildren();notes.replaceChildren()}
+function start(title){
+ clear();hero.pause();$('.dh strong').textContent=title;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.body.style.overflow='hidden'
 }
-$('#close').onclick=dismiss;
-dialog.oncancel=e=>{e.preventDefault();dismiss()};
-dialog.onclick=e=>{if(e.target===dialog) dismiss()};
-dialog.onclose=()=>{internal=false;$('#demo video')?.pause();$('#body').replaceChildren()};
-window.addEventListener('hashchange',route);
-route();
-$('#print').onclick=()=>window.print();
-const nav=[...document.querySelectorAll('nav a')];
-function active(){
- let current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=150).pop()||nav[0];
- if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)current=nav.at(-1);
- for(const a of nav)a.classList.toggle('active',a===current);
+$('.dh button').onclick=()=>dlg.close()
+dlg.onclose=()=>{clear();document.body.style.overflow='';resume()}
+dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})
+function note(t){let p=document.createElement('p');p.textContent=t;notes.append(p)}
+function btn(container,title,fn,active=false){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.classList.toggle('on',active);container.append(b)}
+function watch(id,raw='',at=0){
+ const f=films[id],dual=f.files.length>1
+ start(f.label+'　/　'+f.title+'　·　'+(raw?'原片 1×':f.cut[2]+'× 预览'))
+ let v=document.createElement('video');v.controls=true;v.playsInline=true;v.muted=true;stage.append(v)
+ v.src=asset((raw?'raw/'+raw:'preview/'+id)+'.mp4')
+ if(at>0)v.onloadedmetadata=()=>v.currentTime=Math.min(at,Math.max(0,v.duration-.15))
+ v.play().catch(()=>{})
+ note((f.instruction?'任务描述 · '+f.instruction+'。':'')+f.description)
+ note((!raw&&dual?'左侧顶视，右侧腕视。':'')+(raw?'原片 · '+f.sourceDuration+' 秒':f.cut[2]+'× · '+(f.cut[1]?'原片第 '+f.cut[0]+'–'+f.cut[1]+' 秒':'全段预览'))+'　/　片段 '+id)
+ let group=document.createElement('div');group.className='routes';notes.append(group)
+ btn(group,'短预览',()=>watch(id),!raw)
+ f.files.forEach(n=>btn(group,dual?(n.endsWith('-top')?'顶视原片':'腕视原片'):'完整原片',()=>watch(id,n,raw&&raw!==n?v.currentTime:0),raw===n))
+ const a=document.createElement('a');a.href=asset('raw/'+(raw||f.files[0])+'.mp4');a.download=(raw||f.files[0])+'.mp4';a.textContent='下载'+(dual?((raw||f.files[0]).endsWith('-top')?'顶视':'腕视'):'')+'原片';if(!archive&&location.protocol==='file:'){a.removeAttribute('download');a.target='_blank';a.rel='noopener';a.textContent='单独打开原片 ↗'}group.append(a)
+ let link=document.createElement('a');link.href='#study/'+f.project;link.textContent='研究详情 →';link.onclick=()=>dlg.close();group.append(link)
 }
-window.addEventListener('scroll',active,{passive:true});
-active();
+all('[data-watch]').forEach(b=>b.onclick=()=>watch(b.dataset.watch))
+all('[data-raw]').forEach(b=>b.onclick=()=>watch(b.dataset.id,b.dataset.raw))
+all('[data-pair]').forEach(b=>b.onclick=()=>{
+ start('实验对照 · 从各自片头开始')
+ const ids=b.dataset.pair.split(',')
+ let wrap=document.createElement('div');wrap.className='duo';stage.append(wrap)
+ const views=ids.map(id=>{
+  const f=films[id],box=document.createElement('div'),v=document.createElement('video'),l=document.createElement('small')
+  l.textContent=f.label+' · '+f.title+' · '+f.cut[2]+'×'
+  v.src=asset('preview/'+id+'.mp4');v.playsInline=v.muted=true;v.preload='auto';box.append(l,v);wrap.append(box);return v
+ })
+ note('两段预览以相同播放器时间起播，较短一段结束后保持末帧。'+(ids[0]==='deploy'?'机体和播放倍率不同，仅比较控制方案。':ids[0]==='bin'?'两个种子的结果不能单独归因于相机。':'目标均为绿块。两段各自左为顶视，右为腕视。'))
+ const control=document.createElement('div');control.className='routes';notes.append(control)
+ let play=()=>views.forEach(v=>{if(!v.ended)v.play().catch(()=>{})})
+ btn(control,'同时暂停',()=>views.forEach(v=>v.pause()));btn(control,'继续',play);btn(control,'从头对照',()=>{views.forEach(v=>v.currentTime=0);play()})
+ Promise.all(views.map(v=>new Promise(r=>{if(v.readyState>=3)r();else v.oncanplay=r}))).then(()=>{if(wrap.isConnected)play()})
+})
+all('.science img').forEach(img=>{
+ img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','放大'+img.alt)
+ img.onclick=()=>{start(img.alt);let p=document.createElement('div');p.className='pan';let x=new Image();x.src=img.src;x.alt=img.alt;p.append(x);stage.append(p);note(img.parentElement.querySelector('small').textContent)}
+ img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
+})
+route()

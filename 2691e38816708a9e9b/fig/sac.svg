@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="192.96pt" viewBox="0 0 576 192.96" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T13:05:11.777103</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 192.96
+L 576 192.96
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 118.08 148.5792
+L 561.6 148.5792
+L 561.6 15.4368
+L 118.08 15.4368
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 118.08 60.744472
+L 561.6 60.744472
+L 561.6 21.488727
+L 118.08 21.488727
+z
+" clip-path="url(#p30023c3d8a)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 118.08 60.744472
+L 376.8 60.744472
+L 376.8 21.488727
+L 118.08 21.488727
+z
+" clip-path="url(#p30023c3d8a)" style="fill: #4869ab"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 118.08 142.527273
+L 561.6 142.527273
+L 561.6 103.271528
+L 118.08 103.271528
+z
+" clip-path="url(#p30023c3d8a)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 118.08 142.527273
+L 319.05 142.527273
+L 319.05 103.271528
+L 118.08 103.271528
+z
+" clip-path="url(#p30023c3d8a)" style="fill: #06796f"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="118.08" y="165.323341" transform="rotate(-0 118.08 165.323341)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="228.96" y="165.323341" transform="rotate(-0 228.96 165.323341)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="339.84" y="165.323341" transform="rotate(-0 339.84 165.323341)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="450.72" y="165.323341" transform="rotate(-0 450.72 165.323341)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="561.6" y="165.323341" transform="rotate(-0 561.6 165.323341)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="111.08" y="46.140662" transform="rotate(-0 111.08 46.140662)">曾达到条件</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="111.08" y="127.906588" transform="rotate(-0 111.08 127.906588)">回合末仍达标</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #ffffff" x="367.56" y="44.468162" transform="rotate(-0 367.56 44.468162)">112 / 192</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #4869ab" x="386.04" y="44.468162" transform="rotate(-0 386.04 44.468162)">58.33%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #ffffff" x="309.81" y="126.250963" transform="rotate(-0 309.81 126.250963)">87 / 192</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #06796f" x="328.29" y="126.250963" transform="rotate(-0 328.29 126.250963)">45.31%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p30023c3d8a">
+   <rect x="118.08" y="15.4368" width="443.52" height="133.1424"/>
+  </clipPath>
+ </defs>
+</svg>
