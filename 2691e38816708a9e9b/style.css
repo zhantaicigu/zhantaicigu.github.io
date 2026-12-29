@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#102f3b;--text:#344f59;--teal:#006e62;--deep:#085b54;--line:#d8e6e4;--dim:#53707a;--light:#eff7f5;--nav:66px;scroll-padding-top:calc(var(--nav) + 16px)}
-body{margin:0;background:#fff;font:16px/1.75 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;font:16px/1.75 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:var(--text);-webkit-font-smoothing:antialiased}
 button,a,summary{cursor:pointer;color:var(--teal);font-family:inherit;font-size:inherit;font-weight:600;line-height:inherit;text-decoration:none}
 button{border:0;background:none;padding:0}
 a:hover,button:hover,summary:hover{color:#00453e}
@@ -34,7 +34,7 @@ nav a.on:after{content:"";height:3px;background:#007c6b;position:absolute;bottom
 .identity{gap:22px}
 .identity img{width:84px;height:110px;border-radius:9px;object-fit:cover;box-shadow:0 2px 6px #08393413}
 .identity h1{font-size:42px;letter-spacing:2px;line-height:1.25;white-space:nowrap}
-.identity h1 span{font:normal 24px/1.3 Georgia,serif;letter-spacing:0;white-space:nowrap;color:#46616b;margin-left:6px}
+.identity h1 span{font:normal 24px/1.3 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;letter-spacing:0;white-space:nowrap;color:#46616b;margin-left:6px}
 .aff{font-weight:600;color:var(--ink);font-size:18px;margin-top:4px}
 .field{color:var(--teal);font-size:15px;display:flex;gap:11px;align-items:center;font-weight:500}
 .field i{width:3px;height:3px;border-radius:50%;background:currentColor}
@@ -57,14 +57,14 @@ nav a.on:after{content:"";height:3px;background:#007c6b;position:absolute;bottom
 #pause .i-pause,#pause.playing .i-play{display:none}
 #pause.playing .i-pause{display:block}
 #caption{font-size:14px;font-weight:600}
-#speed{font:13px "Segoe UI",sans-serif;color:#b1d7d3;margin:0 auto 0 12px}
+#speed{font:13px 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:#b1d7d3;margin:0 auto 0 12px}
 .stats{display:grid;grid-template-columns:1.36fr 1fr 1fr .93fr;border-top:1px solid #c6dfdb;padding:18px 0 20px}
 .stats a{gap:12px;justify-content:space-between;padding:0 clamp(18px,3vw,44px);position:relative}
 .stats a:first-child{padding-left:0}.stats a:last-child{padding-right:0}
 .stats a+a{border-left:1px solid #c6dfdb}
 .stats strong{display:block;line-height:1.25;font-size:29px;letter-spacing:-.6px;font-weight:600;font-variant-numeric:tabular-nums}
 .stats strong span{font-size:24px}
-.stats em{font:600 16px "Microsoft YaHei",sans-serif}
+.stats em{font:600 16px 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif}
 .stats small{display:block;font-size:14px;font-weight:500;margin-top:3px;color:#435f68}
 .stats .icon{width:18px;height:18px;color:#508981;transition:transform .2s}
 .stats a:hover .icon{transform:translateX(3px);color:var(--ink)}
@@ -73,7 +73,7 @@ nav a.on:after{content:"";height:3px;background:#007c6b;position:absolute;bottom
 .block+.block{border-top:1px solid var(--line)}
 .heading{justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}
 .heading h2{display:flex;align-items:baseline;gap:15px}
-.heading h2 span{color:#62817f;font:600 12px "Segoe UI",sans-serif;letter-spacing:1.8px}
+.heading h2 span{color:#62817f;font:600 12px 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;letter-spacing:1.8px}
 .filters{gap:4px}
 .filters button{font-size:14px;padding:5px 15px;font-weight:500;color:var(--dim);border-radius:6px;white-space:nowrap}
 .filters button[aria-pressed=true]{background:#dff2ed;color:#00685d;font-weight:700}
@@ -115,7 +115,7 @@ p.diagnosis,p.lim{color:#4c646d;font-size:14px;margin-top:9px}
 .pub{display:grid;grid-template-columns:94px 1fr auto;gap:15px;border-top:1px solid var(--line);padding:21px 0;align-items:start}
 .pyear strong{display:block;line-height:1.35;font-size:20px;color:var(--teal)}
 .pyear small{display:block;margin-top:3px}
-.pub h3{font:600 19px/1.45 'Segoe UI',sans-serif}
+.pub h3{font:600 19px/1.45 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif}
 .pub .auth,.venue{font-size:14px;color:#486573}
 .pub .auth{margin-top:5px}
 .pub .auth b{color:var(--ink)}
@@ -127,7 +127,7 @@ p.diagnosis,p.lim{color:#4c646d;font-size:14px;margin-top:9px}
 .edulist h3,.org h3,.skillset h3{font-size:18px}
 .edulist h3 span{margin-left:12px;color:var(--dim);font-weight:500;font-size:16px}
 .edulist p,.job p,.early p,.skillset p{font-size:15px;margin-top:6px}
-time,.early h4 span{font:normal 14px/1.7 'Segoe UI','Microsoft YaHei',sans-serif;color:#506973}
+time,.early h4 span{font:normal 14px/1.7 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:#506973}
 .job,.skillset{grid-template-columns:28% 1fr;gap:4%;padding:23px 0}
 .org{align-items:flex-start;flex-direction:column;gap:5px}
 .org span{font-size:15px;color:var(--teal)}
@@ -148,7 +148,7 @@ footer .wrap{padding:23px 0;gap:20px;flex-wrap:wrap}
 footer a{gap:7px;font-size:14px}
 footer a:last-child{margin-left:auto}
 
-.studyPage{max-width:1024px;margin:26px auto 60px}.crumb{margin-bottom:28px;font-size:14px}.studyPage h1{font-size:32px;margin:10px 0}.studyPage h2{margin:26px 0 14px}.studyPage .en{font:italic 17px/1.5 Georgia;color:#547076;margin-bottom:15px}.sync{margin-bottom:18px}.clip{border:1px solid var(--line);border-radius:10px;overflow:hidden}.cliptext{padding:13px 17px}.clip h3{font-size:17px}.clip p{font-size:14px;margin:6px 0}.clip .movie{border-radius:0}.clip .routes{margin:7px 0}.clip .refs{font-size:13px}.callout{display:block;background:#eef7f5;padding:13px 17px;margin:18px 0;border-radius:6px}.methods h4{font-size:17px;margin:18px 0 7px}.methods p>b{margin-right:12px}.science,.plot{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:10px 0;min-width:0}.science img{width:100%;max-height:260px;cursor:zoom-in}.science h4,.plot h4{margin:0 0 10px}.science small,.plot small{display:block;margin-top:10px}.mtable{margin:14px 0;overflow:auto}table{width:100%;min-width:600px;font-size:14px;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid var(--line)}th,tr:nth-child(even){background:#edf5f4}.brow{display:grid;grid-template-columns:68px 1fr 85px;gap:8px;align-items:center;font-size:14px;margin:8px 0}.brow i{background:#e6f1f2;border-radius:4px}.brow u{display:block;background:#227e78;height:9px;border-radius:4px}.paired u:first-child{background:#4968b0;margin-bottom:3px}.brow b{text-align:right}.mband{grid-template-columns:repeat(3,1fr);background:#e9f4f2;text-align:center;padding:12px;margin:14px 0}.mband strong{display:block;color:var(--teal);font-size:20px}.ppograph svg{width:100%;max-height:285px}.ppograph text{font-size:13px;fill:#476371}
+.studyPage{max-width:1024px;margin:26px auto 60px}.crumb{margin-bottom:28px;font-size:14px}.studyPage h1{font-size:32px;margin:10px 0}.studyPage h2{margin:26px 0 14px}.studyPage .en{font:italic 17px/1.5 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:#547076;margin-bottom:15px}.sync{margin-bottom:18px}.clip{border:1px solid var(--line);border-radius:10px;overflow:hidden}.cliptext{padding:13px 17px}.clip h3{font-size:17px}.clip p{font-size:14px;margin:6px 0}.clip .movie{border-radius:0}.clip .routes{margin:7px 0}.clip .refs{font-size:13px}.callout{display:block;background:#eef7f5;padding:13px 17px;margin:18px 0;border-radius:6px}.methods h4{font-size:17px;margin:18px 0 7px}.methods p>b{margin-right:12px}.science,.plot{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:10px 0;min-width:0}.science img{width:100%;max-height:260px;cursor:zoom-in}.science h4,.plot h4{margin:0 0 10px}.science small,.plot small{display:block;margin-top:10px}.mtable{margin:14px 0;overflow:auto}table{width:100%;min-width:600px;font-size:14px;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid var(--line)}th,tr:nth-child(even){background:#edf5f4}.brow{display:grid;grid-template-columns:68px 1fr 85px;gap:8px;align-items:center;font-size:14px;margin:8px 0}.brow i{background:#e6f1f2;border-radius:4px}.brow u{display:block;background:#227e78;height:9px;border-radius:4px}.paired u:first-child{background:#4968b0;margin-bottom:3px}.brow b{text-align:right}.mband{grid-template-columns:repeat(3,1fr);background:#e9f4f2;text-align:center;padding:12px;margin:14px 0}.mband strong{display:block;color:var(--teal);font-size:20px}.ppograph svg{width:100%;max-height:285px}.ppograph text{font-size:13px;fill:#476371}
 dialog{width:min(94%,980px);max-width:98vw;max-height:94vh;overflow:auto;border:0;color:var(--ink);border-radius:12px;padding:16px 20px}dialog::backdrop{background:#071c22d9}.dh{margin-bottom:10px}.dh button{font-size:26px}.payload video{max-height:62vh}.notes{margin-top:12px}.notes p{margin:5px 0;font-size:14px}.duo{gap:9px}.duo video{aspect-ratio:var(--ratio);max-height:44vh}.pan{overflow:auto}.pan img{width:100%;min-width:700px}.notes button,.notes a{font-size:14px;padding:6px 9px;background:#ecf5f3;border-radius:5px}.notes .on{color:white;background:var(--teal)}[hidden]{display:none!important}
 
 .studyPage{margin:30px auto 65px;max-width:1020px}
@@ -271,7 +271,7 @@ nav{gap:clamp(15px,2vw,29px)}
 .bio-text{padding:20px 24px;margin:10px 0 15px;background:#ffffffdb;border:1px solid #c8deda;border-radius:10px}
 .profile-facts{display:flex;gap:8px 25px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim)}
 .profile-facts b{font-size:17px;color:var(--ink)}
-.focus-line{font:italic 17px Georgia,serif;color:var(--teal);margin:9px 0}
+.focus-line{font:italic 17px 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:var(--teal);margin:9px 0}
 .bio-text .heading{margin:17px 0 10px}
 .bio-text h2,.bio-text h3{font-size:18px}
 .bio-text .heading span{margin-left:15px}
@@ -282,7 +282,7 @@ nav{gap:clamp(15px,2vw,29px)}
 .directions small,.directions span{display:block;color:#43636a}
 .bio-text .brief{margin-top:18px}
 .bio-text .brief p{font-size:15px;margin-top:7px}
-.bio-text [lang=en]{font-family:Georgia,serif;color:var(--dim)}
+.bio-text [lang=en]{font-family:'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;color:var(--dim)}
 .research-line{display:flex;flex-wrap:wrap;gap:3px 20px;align-items:center;margin:-12px 0 16px;font-size:14px;color:#4c6870}
 .projects{grid-template-columns:minmax(0,1fr);gap:20px}
 .projects .card{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);padding:23px 28px 0;column-gap:4%;row-gap:0;align-items:center}
@@ -322,6 +322,8 @@ table.evidence{width:100%;table-layout:fixed;min-width:0;overflow-wrap:anywhere;
 .theory{padding:5px 0 18px;font-size:15px}
 .theory h4{margin:10px 0 4px}
 #papers .venue{margin-top:3px}
+.pub .auth,.pub h3,.profile>p{text-wrap:balance}
+.pub .auth>*{white-space:nowrap}
 #education .edulist article{grid-template-columns:104px minmax(0,1fr) auto}
 .courses>summary{font-size:14px;padding:5px 0 0}
 .courses .unfold{border-left:2px solid #a1ccc4;padding-left:12px}
@@ -446,7 +448,7 @@ table.evidence{display:block;margin:0}
 
 
 .cite{display:flex;align-items:end;flex-direction:column;gap:4px}
-.bib{font:600 14px "Segoe UI",sans-serif;padding:6px 4px}
+.bib{font:600 14px 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif;padding:6px 4px}
 .bib:hover{text-decoration:underline;text-underline-offset:3px}
 #notice:not(:empty){position:fixed;z-index:20;bottom:26px;left:50%;transform:translateX(-50%);background:#102f3b;color:white;border-radius:6px;padding:9px 18px;font-size:14px;white-space:nowrap}
 @media(max-width:650px){

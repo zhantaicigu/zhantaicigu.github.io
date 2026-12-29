@@ -41,31 +41,31 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="66.24" y="173.041741" transform="rotate(-0 66.24 173.041741)">0</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: middle; fill: #415e68" x="66.24" y="173.041741" transform="rotate(-0 66.24 173.041741)">0</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="181.298824" y="173.041741" transform="rotate(-0 181.298824 173.041741)">5k</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: middle; fill: #415e68" x="181.298824" y="173.041741" transform="rotate(-0 181.298824 173.041741)">5k</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="296.357647" y="173.041741" transform="rotate(-0 296.357647 173.041741)">10k</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: middle; fill: #415e68" x="296.357647" y="173.041741" transform="rotate(-0 296.357647 173.041741)">10k</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="411.416471" y="173.041741" transform="rotate(-0 411.416471 173.041741)">15k</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: middle; fill: #415e68" x="411.416471" y="173.041741" transform="rotate(-0 411.416471 173.041741)">15k</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5"/>
      <g id="text_5">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #415e68" x="526.475294" y="173.2876" transform="rotate(-0 526.475294 173.2876)">20k 步</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: middle; fill: #415e68" x="526.475294" y="173.2876" transform="rotate(-0 526.475294 173.2876)">20k 步</text>
      </g>
     </g>
    </g>
@@ -78,7 +78,7 @@ L 535.68 145.945058
      </g>
      <g id="line2d_7"/>
      <g id="text_6">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="59.24" y="150.817128" transform="rotate(-0 59.24 150.817128)">0.04</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: end; fill: #415e68" x="59.24" y="150.817128" transform="rotate(-0 59.24 150.817128)">0.04</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -89,7 +89,7 @@ L 535.68 111.436583
      </g>
      <g id="line2d_9"/>
      <g id="text_7">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="59.24" y="116.308654" transform="rotate(-0 59.24 116.308654)">0.05</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: end; fill: #415e68" x="59.24" y="116.308654" transform="rotate(-0 59.24 116.308654)">0.05</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -100,7 +100,7 @@ L 535.68 76.928109
      </g>
      <g id="line2d_11"/>
      <g id="text_8">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="59.24" y="81.800179" transform="rotate(-0 59.24 81.800179)">0.06</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: end; fill: #415e68" x="59.24" y="81.800179" transform="rotate(-0 59.24 81.800179)">0.06</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -111,7 +111,7 @@ L 535.68 42.419635
      </g>
      <g id="line2d_13"/>
      <g id="text_9">
-      <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: end; fill: #415e68" x="59.24" y="47.291705" transform="rotate(-0 59.24 47.291705)">0.07</text>
+      <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: end; fill: #415e68" x="59.24" y="47.291705" transform="rotate(-0 59.24 47.291705)">0.07</text>
      </g>
     </g>
    </g>
@@ -325,7 +325,7 @@ L 308.124706 37.29133
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #b85129" x="310.164706" y="49.32133" transform="rotate(-0 310.164706 49.32133)">8,500 步   0.040038</text>
+    <text style="font-size: 12px; font-family: 'Times New Roman', 'STFangsong', '华文仿宋', 'FangSong', '仿宋', 'FangSong_GB2312', 'Songti SC', 'Noto Serif CJK SC', 'Times', serif; text-anchor: start; fill: #b85129" x="310.164706" y="49.32133" transform="rotate(-0 310.164706 49.32133)">8,500 步   0.040038</text>
    </g>
   </g>
  </g>
